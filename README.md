@@ -291,7 +291,7 @@ Set the associations above to `default`, or remove the entries, to use the regul
 | --- | --- | --- |
 | Headings, tables, lists, quotes, emphasis | Editable | Rendered |
 | Callouts and task lists | Editable; titles use Markdown text | Rendered |
-| Fenced code with a language such as `js` | Syntax highlighting while typing, copy button on hover or keyboard focus | Same syntax colors |
+| Fenced code with a language such as `js` | Syntax highlighting while typing. The copy button confirms a successful copy | Same syntax colors and copy button |
 | Math | Preserved as source; edit in Source | Rendered with KaTeX |
 | YAML properties | Property card; edit in Source; original formatting preserved | Same property card |
 | HTML | Preserved as source; edit in Source | Sanitized HTML |
@@ -310,7 +310,7 @@ This is a separate editor, not the Obsidian editing engine. It does not change t
 | --- | --- | --- |
 | 見出し・表・リスト・引用・装飾 | 編集可能 | 表示 |
 | コールアウト・タスク | 編集可能・タイトルはMarkdown記法 | 表示 |
-| `js` などの言語を指定したコードブロック | 入力中も構文を色分け。マウスを重ねるかキーボードでフォーカスするとコードをコピー可能 | 同じ配色で表示 |
+| `js` などの言語を指定したコードブロック | 入力中も構文を色分け。右上のボタンでコピーし、成功すると「コピーしました」と表示 | 同じ配色で表示し、同じボタンでコピー可能 |
 | 数式 | 記法を保持・ソースで編集 | KaTeXで表示 |
 | YAMLプロパティ | プロパティ欄として表示・ソースで編集・元記法を保持 | 同じプロパティ欄を表示 |
 | HTML | 記法を保持・ソースで編集 | HTMLを安全化して表示 |

@@ -42,13 +42,17 @@ function registerLiveEditor(context, vscode) {
             return;
           }
           if (message?.type === 'copyCode' && typeof message.text === 'string') {
+            let copied = false;
             try {
               await vscode.env.clipboard.writeText(message.text);
+              copied = true;
             } catch {
               void vscode.window.showWarningMessage('コードをクリップボードにコピーできませんでした。');
-              return;
             }
-            vscode.window.setStatusBarMessage('コードをコピーしました', 1800);
+            if (copied) vscode.window.setStatusBarMessage('コードをコピーしました', 1800);
+            if (typeof message.requestId === 'string') {
+              await panel.webview.postMessage({ type: 'copyCodeResult', requestId: message.requestId, copied });
+            }
             return;
           }
           if (message?.type === 'recover' && typeof message.text === 'string') {
