@@ -1,4 +1,5 @@
 import { EditorState, TextSelection } from 'prosemirror-state';
+import { DOMSerializer } from 'prosemirror-model';
 import { EditorView } from 'prosemirror-view';
 import { exampleSetup } from 'prosemirror-example-setup';
 import { tableEditing, goToNextCell } from 'prosemirror-tables';
@@ -8,6 +9,7 @@ import { undo, redo } from 'prosemirror-history';
 import { schema, parseDocument, serializeDocument } from './live-model.cjs';
 import icons from '../dist/icons.json';
 import { renderPreview } from './preview.js';
+import { codeHighlighting } from './code-highlighting.js';
 import { createOutline } from './outline.js';
 
 const api = acquireVsCodeApi();
@@ -69,6 +71,33 @@ function recover() {
   api.postMessage({ type: 'recover', text: currentText });
 }
 
+function codeBlockView(node) {
+  let currentNode = node;
+  const { dom, contentDOM } = DOMSerializer.renderSpec(document, node.type.spec.toDOM(node));
+  dom.classList.add('swak-code-block');
+  const button = dom.appendChild(document.createElement('button'));
+  button.type = 'button';
+  button.contentEditable = 'false';
+  button.className = 'swak-copy-code';
+  button.textContent = 'コピー';
+  button.setAttribute('aria-label', 'コードをコピー');
+  button.addEventListener('mousedown', event => event.preventDefault());
+  button.addEventListener('click', () => {
+    api.postMessage({ type: 'copyCode', text: currentNode.textContent });
+  });
+  return {
+    dom,
+    contentDOM,
+    update(next) {
+      if (!next.sameMarkup(currentNode)) return false;
+      currentNode = next;
+      return true;
+    },
+    stopEvent: event => button.contains(event.target),
+    ignoreMutation: mutation => button.contains(mutation.target)
+  };
+}
+
 function calloutView(node, editor, getPos) {
   let currentNode = node;
   const dom = document.createElement('div');
@@ -127,7 +156,7 @@ function listItemView(node, editor, getPos) {
 function createState(doc) {
   return EditorState.create({ doc, plugins: [
     keymap({ 'Mod-s': () => { action('save'); return true; }, Tab: goToNextCell(1), 'Shift-Tab': goToNextCell(-1) }),
-    ...exampleSetup({ schema, menuBar: false }), tableEditing()
+    ...exampleSetup({ schema, menuBar: false }), tableEditing(), codeHighlighting
   ] });
 }
 function load(text, nextVersion, dirty) {
@@ -137,7 +166,7 @@ function load(text, nextVersion, dirty) {
   else view = new EditorView(document.getElementById('editor'), {
     state: createState(model.doc),
     attributes: { class: 'markdown-body', 'aria-label': 'Swak ライブプレビュー', spellcheck: 'false' },
-    nodeViews: { callout: calloutView, list_item: listItemView },
+    nodeViews: { callout: calloutView, list_item: listItemView, code_block: codeBlockView },
     dispatchTransaction(transaction) {
       view.updateState(view.state.apply(transaction));
       if (transaction.docChanged) {

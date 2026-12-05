@@ -5,6 +5,33 @@ const source = '# Title\n\n本文です。\n\n### 表\n\n| 項目 | 内容 |\n| 
 
 const setup = (page, text = source) => setupBrowser(page, text);
 
+test('ライブで対象のコード本文をコピーし、編集後の内容も取得できる', async ({ page }) => {
+  const markdown = ['# テスト', '', '~~~js', 'first()', '~~~', '', '~~~text', '  原文', '', '末尾', '~~~', ''].join('\n');
+  const { host, errors } = await setup(page, markdown);
+  const copied = [];
+  host.vscode.env = { clipboard: { writeText: async text => { copied.push(text); } } };
+  host.vscode.window.setStatusBarMessage = () => {};
+  const block = page.locator('.ProseMirror pre').nth(1);
+  const button = block.getByRole('button', { name: 'コードをコピー' });
+  await block.hover();
+  await expect(button).toHaveCSS('opacity', '1');
+  await button.click();
+  await expect.poll(() => copied).toEqual(['  原文\n\n末尾']);
+  expect(host.document.text).toBe(markdown);
+  expect(host.document.isDirty).toBe(false);
+
+  await block.locator('code').click();
+  await page.keyboard.press('End');
+  await page.keyboard.insertText('追記');
+  const edited = await block.locator('code').textContent();
+  expect(edited).toContain('追記');
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect.poll(() => copied).toEqual(['  原文\n\n末尾', edited]);
+  expect(host.document.text).not.toContain('コピー');
+  expect(errors).toEqual([]);
+});
+
 test('ビルド済み画面で英字・日本語・改行を入力して保存し、Undo／Redoできる', async ({ page }) => {
   const { host, errors } = await setup(page);
   await page.locator('.ProseMirror > p').first().click();
