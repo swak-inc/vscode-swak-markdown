@@ -173,7 +173,11 @@ test('見出し・表・コールアウト・装飾内の文字を入力し、�
     await page.keyboard.insertText('追記');
     await expect(node).toContainText('追記');
   }
-  await expect.poll(() => host.document.text).toMatch(/==\*\*\*[^\n]*追記[^\n]*\*\*\*==/);
+  await page.getByRole('button', { name: '保存', exact: true }).click();
+  await expect(page.locator('#status')).toHaveText('保存済み');
+  expect(host.document.isDirty).toBe(false);
+  expect(host.document.text).toMatch(/==\*\*\*[^\n]*追記[^\n]*\*\*\*==/);
+  expect(host.document.text).toMatch(/~~[^\n]*追記[^\n]*~~/);
   expect(host.document.text).toContain('[!tip]+');
   expect(host.document.text).toContain('[!danger]-');
   expect(errors).toEqual([]);
