@@ -72,7 +72,13 @@ body.vscode-high-contrast { --text-highlight-bg: #665522; }
 .markdown-body :is(th, td) { line-height: var(--table-line-height); }
 .markdown-body th { text-align: start; }
 .markdown-body pre { padding: 1em; overflow: auto; }
-.markdown-body pre code { color: var(--code-normal); }
+.markdown-body pre > code {
+  color: var(--code-normal);
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
 .markdown-body mark { background: var(--text-highlight-bg); color: inherit; padding: 0.05em 0; }
 .markdown-body .callout { padding: var(--callout-padding); margin-block: var(--p-spacing); overflow: hidden; }
 .markdown-body > .callout:first-child { margin-top: 0; }

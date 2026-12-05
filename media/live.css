@@ -46,6 +46,63 @@ body.vscode-body [hidden] { display: none !important; }
 .ProseMirror { outline: none; min-height: 50vh; white-space: pre-wrap; overflow-wrap: break-word; }
 :is(#editor, #preview) :is(h1, h2, h3, h4, h5, h6) { scroll-margin-top: calc(var(--toolbar-height, 50px) + 24px); }
 .ProseMirror p { min-height: 1em; }
+/* 編集・閲覧で共通の構文色。明るい背景では同系色の明度を下げる。 */
+body.vscode-body {
+  --code-keyword: #a62769;
+  --code-function: #785500;
+  --code-string: #16693d;
+  --code-value: #6343a8;
+  --code-property: #086769;
+  --code-operator: #a03242;
+  --code-comment: #596777;
+  --code-important: #914a10;
+}
+body:is(.vscode-dark, .vscode-high-contrast) {
+  --code-keyword: #fa99cd;
+  --code-function: #e0de71;
+  --code-string: #44cf6e;
+  --code-value: #a882ff;
+  --code-property: #53dfdd;
+  --code-operator: #ff858a;
+  --code-comment: #99a5b6;
+  --code-important: #e9973f;
+}
+.markdown-body pre :is(.hljs-keyword, .hljs-selector-tag, .hljs-template-tag) { color: var(--code-keyword); }
+.markdown-body pre :is(.hljs-title, .hljs-section, .hljs-selector-class, .hljs-selector-id) { color: var(--code-function); }
+.markdown-body pre :is(.hljs-string, .hljs-regexp, .hljs-addition) { color: var(--code-string); }
+.markdown-body pre :is(.hljs-number, .hljs-literal, .hljs-variable, .hljs-symbol, .hljs-template-variable) { color: var(--code-value); }
+.markdown-body pre :is(.hljs-attr, .hljs-attribute, .hljs-property, .hljs-selector-attr) { color: var(--code-property); }
+.markdown-body pre :is(.hljs-operator, .hljs-name, .hljs-tag, .hljs-deletion) { color: var(--code-operator); }
+.markdown-body pre :is(.hljs-comment, .hljs-quote, .hljs-punctuation) { color: var(--code-comment); }
+.markdown-body pre :is(.hljs-meta, .hljs-doctag, .hljs-built_in, .hljs-type, .hljs-title.class_) { color: var(--code-important); }
+.markdown-body pre :is(.hljs-subst, .hljs-params) { color: var(--code-normal); }
+.ProseMirror pre.swak-code-block {
+  position: relative;
+  padding-inline-end: 4.5rem;
+}
+.swak-code-block > code {
+  display: block;
+  overflow-x: auto;
+}
+.swak-copy-code {
+  position: absolute;
+  inset-block-start: 0.4rem;
+  inset-inline-end: 0.4rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid var(--vscode-widget-border, #64748b66);
+  border-radius: 4px;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  font: 12px var(--vscode-font-family, sans-serif);
+  cursor: pointer;
+  opacity: 0;
+}
+.swak-code-block:hover > .swak-copy-code,
+.swak-code-block:focus-within > .swak-copy-code { opacity: 1; }
+.swak-copy-code:focus-visible { outline: 2px solid var(--vscode-focusBorder, currentColor); }
+@media (hover: none) {
+  .swak-code-block > .swak-copy-code { opacity: 1; }
+}
 .ProseMirror li { position: relative; }
 .ProseMirror .task-list-item-checkbox { position: absolute; left: 0; top: 0.3em; cursor: pointer; }
 .ProseMirror ol > .task-list-item { padding-left: 1.5em; }

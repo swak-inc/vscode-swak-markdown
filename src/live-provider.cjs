@@ -41,6 +41,16 @@ function registerLiveEditor(context, vscode) {
             if (mode) await panel.webview.postMessage({ type: 'switch', mode });
             return;
           }
+          if (message?.type === 'copyCode' && typeof message.text === 'string') {
+            try {
+              await vscode.env.clipboard.writeText(message.text);
+            } catch {
+              void vscode.window.showWarningMessage('コードをクリップボードにコピーできませんでした。');
+              return;
+            }
+            vscode.window.setStatusBarMessage('コードをコピーしました', 1800);
+            return;
+          }
           if (message?.type === 'recover' && typeof message.text === 'string') {
             const recovery = await vscode.workspace.openTextDocument({ content: message.text, language: 'markdown' });
             await vscode.window.showTextDocument(recovery, vscode.ViewColumn.Beside);

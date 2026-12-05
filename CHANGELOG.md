@@ -1,5 +1,10 @@
 # Changelog / 変更履歴
 
+## 1.1.7
+
+- Use a single background and syntax colors for fenced code in live and reading views, including code inside callouts. / コールアウト内を含め、ライブ編集と閲覧でコード枠の背景を一色にそろえ、指定言語に応じてキーワード・関数・文字列などを色分けします。
+- Copy the current code block from the live editor. / ライブ編集でコード枠右上のボタンから、編集後のコード本文をコピーできます。
+
 ## 1.1.6
 
 - Separate consecutive tables with paragraph spacing, and use the compact H3 spacing after H4 headings, matching the Swak Obsidian theme 1.1.5. / 表が続く箇所に段落と同じ余白を入れ、H4直後もH3と同じコンパクトな余白にしました（Obsidianテーマ1.1.5と共通）。
