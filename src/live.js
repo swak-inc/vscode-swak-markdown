@@ -20,6 +20,7 @@ let saveUnconfirmed = false;
 let mode = 'live';
 const editorElement = document.getElementById('editor');
 const previewElement = document.getElementById('preview');
+const pendingCopies = new Map();
 const outline = createOutline({
   getRoot: () => mode === 'live' ? view?.dom : previewElement,
   onNavigate(heading) {
@@ -39,7 +40,7 @@ function switchMode(next) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
   });
   document.querySelectorAll('[data-command]').forEach(button => { button.hidden = mode !== 'live'; });
-  if (mode === 'preview') previewElement.innerHTML = renderPreview(currentText);
+  if (mode === 'preview') showPreview();
   else view?.focus();
   outline.refresh();
 }
@@ -71,20 +72,54 @@ function recover() {
   api.postMessage({ type: 'recover', text: currentText });
 }
 
-function codeBlockView(node) {
-  let currentNode = node;
-  const { dom, contentDOM } = DOMSerializer.renderSpec(document, node.type.spec.toDOM(node));
-  dom.classList.add('swak-code-block');
-  const button = dom.appendChild(document.createElement('button'));
+function showPreview() {
+  previewElement.innerHTML = renderPreview(currentText);
+  for (const code of previewElement.querySelectorAll('pre > code')) {
+    // Markdown-it が付ける末尾の改行だけを除き、コード中の空行や空白は残す。
+    addCodeCopyButton(code.parentElement, () => code.textContent.replace(/\n$/, ''));
+  }
+}
+
+function addCodeCopyButton(pre, getText) {
+  pre.classList.add('swak-code-block');
+  const button = pre.appendChild(document.createElement('button'));
   button.type = 'button';
   button.contentEditable = 'false';
   button.className = 'swak-copy-code';
-  button.textContent = 'コピー';
+  let pendingId;
+  let resetTimer;
+  function showCopied(copied) {
+    button.classList.toggle('copied', copied);
+    button.textContent = copied ? 'コピーしました' : 'コピー';
+  }
+  showCopied(false);
   button.setAttribute('aria-label', 'コードをコピー');
   button.addEventListener('mousedown', event => event.preventDefault());
   button.addEventListener('click', () => {
-    api.postMessage({ type: 'copyCode', text: currentNode.textContent });
+    pendingCopies.delete(pendingId);
+    clearTimeout(resetTimer);
+    showCopied(false);
+    pendingId = crypto.randomUUID();
+    pendingCopies.set(pendingId, copied => {
+      if (!copied || !button.isConnected) return;
+      showCopied(true);
+      resetTimer = setTimeout(() => showCopied(false), 1500);
+    });
+    api.postMessage({ type: 'copyCode', requestId: pendingId, text: getText() });
   });
+  return button;
+}
+
+function finishCodeCopy({ requestId, copied }) {
+  const finish = pendingCopies.get(requestId);
+  pendingCopies.delete(requestId);
+  finish?.(copied === true);
+}
+
+function codeBlockView(node) {
+  let currentNode = node;
+  const { dom, contentDOM } = DOMSerializer.renderSpec(document, node.type.spec.toDOM(node));
+  const button = addCodeCopyButton(dom, () => currentNode.textContent);
   return {
     dom,
     contentDOM,
@@ -182,7 +217,7 @@ function load(text, nextVersion, dirty) {
     }
   });
   status.textContent = dirty ? '未保存' : '保存済み';
-  if (mode === 'preview') previewElement.innerHTML = renderPreview(currentText);
+  if (mode === 'preview') showPreview();
   outline.refresh();
 }
 window.addEventListener('message', event => {
@@ -194,6 +229,8 @@ window.addEventListener('message', event => {
         return fail('別の画面で更新されました。今回の編集内容を未保存の別タブへ退避しました。');
       }
       load(message.text, message.version, message.dirty);
+    } else if (message?.type === 'copyCodeResult') {
+      finishCodeCopy(message);
     } else if (message?.type === 'ack') {
       if (sentText !== null) baseText = sentText;
       sentText = null; version = message.version;

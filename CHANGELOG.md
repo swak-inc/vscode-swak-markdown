@@ -1,5 +1,9 @@
 # Changelog / 変更履歴
 
+## 1.1.8
+
+- Show press feedback on code copy buttons in live and reading views. A successful copy shows “コピーしました” on the button for 1.5 seconds. / ライブ編集と閲覧の両方で、押したボタンが少し沈み、コピーに成功すると「コピーしました」と約1.5秒表示されます。
+
 ## 1.1.7
 
 - Use a single background and syntax colors for fenced code in live and reading views, including code inside callouts. / コールアウト内を含め、ライブ編集と閲覧でコード枠の背景を一色にそろえ、指定言語に応じてキーワード・関数・文字列などを色分けします。
