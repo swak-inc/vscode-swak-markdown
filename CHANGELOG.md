@@ -1,5 +1,13 @@
 # Changelog / 変更履歴
 
+## 1.2.0
+
+- Sync the Swak Obsidian theme 1.2.0 design refresh: background-free deep-navy underlined H2 headings, symbol-free bold navy H3 (`1.15em`) and H4 (`1.05em`) headings, horizontal-rule-only tables with `#0B3D63` top/header/bottom rules, even four-side callout borders, and high-contrast dark-mode red-bold highlights (`#FDE68A` × `#B91C1C`). / Swak Obsidianテーマ 1.2.0 のデザイン刷新を同期しました（背景なし・濃紺下線のH2、記号なし濃紺太字のH3/H4、縦線なしの水平罫線テーブル、四辺均一のコールアウト枠、ダークモード最大強調の視認性向上）。
+- Render `<br>` tags inside table cells as real line breaks in live preview and preserve `<br>` on round-trip edits. / ライブ編集で表セル内の `<br>` をタグ表示にせず改行として描画し、編集後も `<br>` のまま保存します。
+- Align live editor table cell `box-sizing` and first-column `min-width` with reading view to eliminate unexpected column wrapping. / ライブ編集の表セルの `box-sizing` と先頭列最小幅を閲覧モードと揃え、意図しない列折り返しを解消しました。
+- Prevent table header duplication across print/PDF page breaks and keep heading top spacing across classless print block wrappers. / 印刷・PDF書き出しで表ヘッダーが改ページ時に複製されるのを防ぎ、見出し前余白を安定させました。
+- Refresh README descriptions and all 14 Marketplace screenshots. / READMEの説明文と全14枚のスクリーンショットを新デザインへ更新しました。
+
 ## 1.1.8
 
 - Show press feedback on code copy buttons in live and reading views. A successful copy shows “コピーしました” on the button for 1.5 seconds. / ライブ編集と閲覧の両方で、押したボタンが少し沈み、コピーに成功すると「コピーしました」と約1.5秒表示されます。
