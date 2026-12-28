@@ -13,6 +13,7 @@
   --list-spacing: 0.125em;
   --table-line-height: 1.5;
   --callout-padding: 16px 16px 16px 24px;
+  --callout-content-indent: 0px;
   --swak-table-cell-padding: 10px 14px;
 }
 
@@ -382,6 +383,7 @@ body {
 /* 【基本・青系（デフォルト）】：Note, Info, Abstract, Todo, Example 等 */
 .callout {
   --callout-color: #1D4ED8 !important;
+  --callout-content-indent: 0px;
   border-left: none !important;
   border: 1px solid #BFDBFE !important;
   border-radius: 6px !important;
