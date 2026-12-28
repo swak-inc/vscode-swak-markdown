@@ -7,7 +7,7 @@
 .markdown-source-view.mod-cm6 {
   --p-spacing: 1.2rem;
   --heading-spacing: calc(var(--p-spacing) * 2.5);
-  --swak-h2-spacing-extra: 6px;
+  --swak-h2-spacing-extra: 14px;
   --swak-h3-spacing: max(0px, calc(var(--p-spacing) - 10px));
   --line-height-normal: 1.6;
   --list-spacing: 0.125em;
@@ -207,6 +207,15 @@ body {
     color: #0B3D63 !important;
     padding: 0 !important;
     border-radius: 0 !important;
+  }
+
+  /* ページをまたぐ表でヘッダー行が次ページへ複製されるのを防ぎ、行の途中分割も避ける */
+  .print table thead {
+    display: table-row-group !important;
+  }
+
+  .print table tr {
+    break-inside: avoid !important;
   }
 }
 

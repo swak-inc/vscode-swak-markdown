@@ -17,7 +17,8 @@ body.vscode-high-contrast { --text-highlight-bg: #665522; }
 }
 .markdown-body > :first-child { margin-top: 0; }
 /* Obsidian同様、本文→見出しと、見出し→見出しの間隔を分ける。H1は共通テーマの64px。 */
-.markdown-body :is(p, pre, table, .tableWrapper, ul, ol, blockquote:not(.callout)) + :is(h1, h2, h3, h4, h5, h6) {
+.markdown-body :is(p, pre, table, .tableWrapper, ul, ol, blockquote:not(.callout)) + :is(h1, h2, h3, h4, h5, h6),
+.markdown-body div:has(> :is(p, pre, table, .tableWrapper, ul, ol, blockquote:not(.callout))) + div > :is(h1, h2, h3, h4, h5, h6) {
   margin-top: var(--heading-spacing);
 }
 /* YAMLなどの前置きがあっても、最初のH1は章の切り替えとして扱わない。 */
