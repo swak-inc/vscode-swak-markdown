@@ -210,7 +210,17 @@ body {
   }
 }
 
-/* 1.5 中見出しアクセント（H2: ペールアイスブルー帯 + 濃紺文字） */
+/* 1.5 中見出しアクセント（H2: 背景なし・濃紺文字 + 1.5px濃紺下線） */
+body {
+  --h2-color: #0B3D63 !important;
+  --h2-border-color: #0B3D63 !important;
+}
+
+.theme-dark {
+  --h2-color: #93C5FD !important;
+  --h2-border-color: #60A5FA !important;
+}
+
 .markdown-rendered h2,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:has(> br:only-child):has(+ .HyperMD-header-2) {
   --heading-spacing: calc(var(--p-spacing) * 2.5 + var(--swak-h2-spacing-extra));
@@ -225,25 +235,29 @@ body {
 
 .markdown-rendered h2,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
-  background-color: #E6EFF7 !important;
+  background-color: transparent !important;
   box-shadow: none !important;
-  color: #0B3D63 !important;
+  color: var(--h2-color) !important;
   font-weight: 700 !important;
-  padding: 7px 14px !important;
+  padding: 0 0 6px 0 !important;
   border: none !important;
-  border-radius: 3px !important;
+  border-bottom: 1.5px solid var(--h2-border-color) !important;
+  border-radius: 0 !important;
   letter-spacing: 0.01em !important;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 *,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-header-2 {
-  color: #0B3D63 !important;
+  color: var(--h2-color) !important;
   font-weight: 700 !important;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-formatting-header {
   color: #8FAEC9 !important;
 }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-formatting-header {
+  color: #64748B !important;
+}
 
-/* 2. 小見出しアクセント（H3: 存在感のある大型角丸スクエアバッジ + 濃紺文字） */
+/* 2. 小見出しアクセント（H3: 記号なし・濃紺太字のみ） */
 body {
   --h3-color: #0B3D63 !important;
 }
@@ -273,19 +287,6 @@ body {
   margin-top: var(--swak-h3-spacing) !important;
 }
 
-/* H3アイコン: 文字の上下中央にピッタリ配置される大型角丸スクエア（■） */
-.markdown-rendered h3::before,
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before {
-  content: "" !important;
-  display: inline-block !important;
-  vertical-align: middle !important;
-  margin-top: -0.16em !important;
-  width: 0.8em !important;
-  height: 0.8em !important;
-  background-color: #0B3D63 !important;
-  border-radius: 2.5px !important;
-  margin-right: 6px !important;
-}
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 *,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-header-3 {
   color: var(--h3-color) !important;
@@ -295,11 +296,7 @@ body {
   color: #9FBAD3 !important;
 }
 
-/* ダークモードでの小見出しアクセント（H3: 明るいアイスブルー文字 + スカイブルースクエア） */
-.theme-dark .markdown-rendered h3::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before {
-  background-color: #60A5FA !important;
-}
+/* ダークモードでの小見出し記号色 */
 .theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-formatting-header {
   color: #64748B !important;
 }
@@ -388,6 +385,14 @@ body {
   border: 1px solid #BFDBFE !important;
   border-radius: 6px !important;
   background-color: #EFF6FF !important;
+}
+
+/* Obsidianのコールアウト内リストは既定の3chインデントとoverflow-xでズレ・横スクロールが出るため調整する */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout > .callout-content {
+  overflow-x: visible;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout > .callout-content > :is(ul, ol) > li {
+  margin-inline-start: 1.5em;
 }
 
 /* コールアウトの用途を表すLucideアイコン */
