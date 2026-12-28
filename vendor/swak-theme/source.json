@@ -1,8 +1,8 @@
 {
   "repository": "https://github.com/swak-inc/obsidian-theme-swak",
-  "revision": "bfc956bca1fb712be2b85f53ac3a7ec09c306fe9",
+  "revision": "8a5c1e48121fd164f4b12c4ff5a7825af846421e",
   "files": {
-    "theme.css": "b08d879c9a6e2057fc1b5050d6cd0b9dd88eeac145597c82ad9bf49f3a2bbaba",
+    "theme.css": "d52627df005abd22ca079c1a15a990d972157a82439a0b508330e66946ca62f8",
     "LICENSE": "4495a425b9bc3cd75395646d1b6b4d37a47e4dba8c828ecaae4b46f02a42dce2",
     "ui-sample-en.md": "c74d52a592c442343017dfed24410990d0d16b160c3f597b9a8411bb91f17d14",
     "ui-sample-ja.md": "54648b1cd26c96ee71a10f589bb252a4b3bc3a6a2bf72c2575328e8f2effbddf",

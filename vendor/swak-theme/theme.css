@@ -746,6 +746,22 @@ body {
   color: #F87171 !important;
 }
 
+/* ダークモードでの最大強調（==***赤太字＋ハイライト***==）は不透明イエロー×濃赤で視認性を確保 */
+.theme-dark .markdown-rendered mark:has(strong em),
+.theme-dark .markdown-rendered mark:has(em strong),
+.theme-dark .markdown-rendered strong em mark,
+.theme-dark .markdown-rendered em strong mark,
+.theme-dark .markdown-source-view.mod-cm6 .cm-highlight.cm-strong.cm-em {
+  background-color: #FDE68A !important;
+  color: #B91C1C !important;
+  border-radius: 3px !important;
+  padding: 0 3px !important;
+}
+.theme-dark .markdown-rendered mark strong em,
+.theme-dark .markdown-rendered mark em strong {
+  color: #B91C1C !important;
+}
+
 /* エディットモード時のアスタリスク記号色 */
 .markdown-source-view.mod-cm6 .cm-formatting-strong.cm-formatting-em,
 .markdown-source-view.mod-cm6 .cm-formatting-em.cm-formatting-strong {
