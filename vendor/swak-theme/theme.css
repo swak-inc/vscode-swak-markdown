@@ -129,6 +129,13 @@ body {
   --heading-spacing: var(--swak-h1-spacing);
 }
 
+/* 本文・リスト・表・コードの直後に続く見出しへ --heading-spacing を適用する。
+   ObsidianのPDF書き出しはブロックラッパーのdivに.el-*クラスが付かないため、要素種別で直接判定する。 */
+.markdown-rendered :is(p, pre, table, .table-wrapper, .tableWrapper, ul, ol, blockquote:not(.callout)) + :is(h1, h2, h3, h4, h5, h6),
+.markdown-rendered div:has(> :is(p, pre, table, .table-wrapper, .tableWrapper, ul, ol, blockquote:not(.callout))) + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}
+
 /* コールアウトも本文の一部として扱い、次の見出しに通常の区切りを入れる。
    Obsidianのブロックラッパーと、VS Codeの直接描画の両方に対応する。 */
 .markdown-rendered .callout + :is(h1, h2, h3, h4, h5, h6),
