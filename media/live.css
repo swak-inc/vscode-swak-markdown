@@ -40,7 +40,7 @@ body.outline-resizing, body.outline-resizing * { cursor: col-resize !important; 
 #outline-list .outline-link[aria-current], #outline-list .outline-current-parent > .outline-link { color: var(--h3-color, #60a5fa); background: var(--vscode-list-inactiveSelectionBackground); }
 #outline button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
 #outline-empty { color: var(--vscode-descriptionForeground); font-size: 12px; margin: 8px 4px; }
-#editor { padding: 24px 32px 40vh; }
+#editor { padding: 24px 32px 40vh; box-sizing: content-box; }
 #preview { padding: 24px 32px 40vh; box-sizing: content-box; }
 body.vscode-body [hidden] { display: none !important; }
 .ProseMirror { outline: none; min-height: 50vh; white-space: pre-wrap; overflow-wrap: break-word; }
@@ -138,7 +138,7 @@ body:is(.vscode-dark, .vscode-high-contrast) {
 .ProseMirror .swak-list-content > p + p { margin-block-start: var(--p-spacing); }
 .ProseMirror table { overflow: visible; table-layout: auto; }
 .ProseMirror :is(th, td) > p { margin-block: 0; }
-.ProseMirror :is(th, td) { position: relative; }
+.ProseMirror :is(th, td) { position: relative; box-sizing: content-box; }
 .ProseMirror .selectedCell:after { z-index: 2; position: absolute; content: ''; inset: 0; background: #60a5fa33; pointer-events: none; }
 .ProseMirror .callout-title-inner { border: none; outline: none; padding: 0; color: inherit; background: transparent; font: inherit; width: 100%; }
 .ProseMirror .callout-title-inner::placeholder { color: inherit; opacity: 1; text-transform: capitalize; }
