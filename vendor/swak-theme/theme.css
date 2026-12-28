@@ -7,7 +7,7 @@
 .markdown-source-view.mod-cm6 {
   --p-spacing: 1.2rem;
   --heading-spacing: calc(var(--p-spacing) * 2.5);
-  --swak-h2-spacing-extra: 14px;
+  --swak-h2-spacing-extra: 0px;
   --swak-h3-spacing: max(0px, calc(var(--p-spacing) - 10px));
   --line-height-normal: 1.6;
   --list-spacing: 0.125em;
@@ -367,7 +367,7 @@ body {
 /* 先頭列は短いラベルが収まる幅を確保し、長い文章は通常どおり折り返す */
 .markdown-rendered table tr > :is(th, td):first-child,
 .markdown-source-view.mod-cm6 table tr > :is(th, td):first-child {
-  min-width: calc(5em + 28px);
+  min-width: calc(5em + 28px) !important;
 }
 
 /* 最終行の下線のみ濃紺で引き締める */
