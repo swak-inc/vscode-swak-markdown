@@ -8,7 +8,7 @@ Compare heading levels and text emphasis. / 見出しの階層と、本文の強
 
 ### Heading 3 / 論点
 
-Banners and square markers distinguish chapters, sections, and topics. / 章・節・論点を、帯とスクエアで区別します。
+Banners, bottom rules, and navy subheadings distinguish chapters, sections, and topics. / 章・節・論点を、帯・下線・濃紺見出しで区別します。
 
 #### Heading 4 / 詳細項目
 

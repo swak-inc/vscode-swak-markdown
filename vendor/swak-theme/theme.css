@@ -7,12 +7,13 @@
 .markdown-source-view.mod-cm6 {
   --p-spacing: 1.2rem;
   --heading-spacing: calc(var(--p-spacing) * 2.5);
-  --swak-h2-spacing-extra: 6px;
+  --swak-h2-spacing-extra: 0px;
   --swak-h3-spacing: max(0px, calc(var(--p-spacing) - 10px));
   --line-height-normal: 1.6;
   --list-spacing: 0.125em;
   --table-line-height: 1.5;
   --callout-padding: 16px 16px 16px 24px;
+  --callout-content-indent: 0px;
   --swak-table-cell-padding: 10px 14px;
 }
 
@@ -128,6 +129,13 @@ body {
   --heading-spacing: var(--swak-h1-spacing);
 }
 
+/* 本文・リスト・表・コードの直後に続く見出しへ --heading-spacing を適用する。
+   ObsidianのPDF書き出しはブロックラッパーのdivに.el-*クラスが付かないため、要素種別で直接判定する。 */
+.markdown-rendered :is(p, pre, table, .table-wrapper, .tableWrapper, ul, ol, blockquote:not(.callout)) + :is(h1, h2, h3, h4, h5, h6),
+.markdown-rendered div:has(> :is(p, pre, table, .table-wrapper, .tableWrapper, ul, ol, blockquote:not(.callout))) + div > :is(h1, h2, h3, h4, h5, h6) {
+  margin-top: var(--heading-spacing);
+}
+
 /* コールアウトも本文の一部として扱い、次の見出しに通常の区切りを入れる。
    Obsidianのブロックラッパーと、VS Codeの直接描画の両方に対応する。 */
 .markdown-rendered .callout + :is(h1, h2, h3, h4, h5, h6),
@@ -207,9 +215,28 @@ body {
     padding: 0 !important;
     border-radius: 0 !important;
   }
+
+  /* ページをまたぐ表でヘッダー行が次ページへ複製されるのを防ぎ、行の途中分割も避ける */
+  .print table thead {
+    display: table-row-group !important;
+  }
+
+  .print table tr {
+    break-inside: avoid !important;
+  }
 }
 
-/* 1.5 中見出しアクセント（H2: ペールアイスブルー帯 + 濃紺文字） */
+/* 1.5 中見出しアクセント（H2: 背景なし・濃紺文字 + 1.5px濃紺下線） */
+body {
+  --h2-color: #0B3D63 !important;
+  --h2-border-color: #0B3D63 !important;
+}
+
+.theme-dark {
+  --h2-color: #93C5FD !important;
+  --h2-border-color: #60A5FA !important;
+}
+
 .markdown-rendered h2,
 .markdown-source-view.mod-cm6.is-live-preview .cm-content > .cm-line:has(> br:only-child):has(+ .HyperMD-header-2) {
   --heading-spacing: calc(var(--p-spacing) * 2.5 + var(--swak-h2-spacing-extra));
@@ -224,27 +251,33 @@ body {
 
 .markdown-rendered h2,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
-  background-color: #E6EFF7 !important;
+  background-color: transparent !important;
   box-shadow: none !important;
-  color: #0B3D63 !important;
+  color: var(--h2-color) !important;
   font-weight: 700 !important;
-  padding: 7px 14px !important;
+  padding: 0 0 6px 0 !important;
   border: none !important;
-  border-radius: 3px !important;
+  border-bottom: 1.5px solid var(--h2-border-color) !important;
+  border-radius: 0 !important;
   letter-spacing: 0.01em !important;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 *,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-header-2 {
-  color: #0B3D63 !important;
+  color: var(--h2-color) !important;
   font-weight: 700 !important;
 }
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-formatting-header {
   color: #8FAEC9 !important;
 }
+.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 .cm-formatting-header {
+  color: #64748B !important;
+}
 
-/* 2. 小見出しアクセント（H3: 存在感のある大型角丸スクエアバッジ + 濃紺文字） */
+/* 2. 小見出しアクセント（H3: 記号なし・濃紺太字のみ・1.15em） */
 body {
   --h3-color: #0B3D63 !important;
+  --h3-size: 1.15em;
+  --h4-size: 1.05em;
 }
 
 .theme-dark {
@@ -256,8 +289,14 @@ body {
   background-color: transparent !important;
   border: none !important;
   color: var(--h3-color) !important;
+  font-size: var(--h3-size) !important;
   font-weight: 700 !important;
   padding-left: 0 !important;
+}
+
+.markdown-rendered h4,
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-4 {
+  font-size: var(--h4-size) !important;
 }
 
 /* H3・H4と後続の本文を近づける。負のmarginを使わず、表の重なりも防ぐ。
@@ -272,19 +311,6 @@ body {
   margin-top: var(--swak-h3-spacing) !important;
 }
 
-/* H3アイコン: 文字の上下中央にピッタリ配置される大型角丸スクエア（■） */
-.markdown-rendered h3::before,
-.markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before {
-  content: "" !important;
-  display: inline-block !important;
-  vertical-align: middle !important;
-  margin-top: -0.16em !important;
-  width: 0.8em !important;
-  height: 0.8em !important;
-  background-color: #0B3D63 !important;
-  border-radius: 2.5px !important;
-  margin-right: 6px !important;
-}
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 *,
 .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-header-3 {
   color: var(--h3-color) !important;
@@ -294,16 +320,12 @@ body {
   color: #9FBAD3 !important;
 }
 
-/* ダークモードでの小見出しアクセント（H3: 明るいアイスブルー文字 + スカイブルースクエア） */
-.theme-dark .markdown-rendered h3::before,
-.theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3::before {
-  background-color: #60A5FA !important;
-}
+/* ダークモードでの小見出し記号色 */
 .theme-dark .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-3 .cm-formatting-header {
   color: #64748B !important;
 }
 
-/* 3. テーブルアクセント（ヘッダー: ペールアイスブルー + 濃紺文字、外枠 & 内枠） */
+/* 3. テーブルアクセント（水平線のみのクリーンな表: 上下濃紺罫線・縦線なし・薄グレーヘッダー） */
 .markdown-rendered .table-wrapper,
 .markdown-source-view.mod-cm6 .cm-embed-block.cm-table-widget {
   margin-top: 0 !important;
@@ -321,61 +343,60 @@ body {
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   border-collapse: collapse !important;
-  border: 2px solid #9FBAD3 !important;
-  border-radius: 4px !important;
+  border: none !important;
+  border-radius: 0 !important;
 }
-/* テーブルセル余白（エディタコンポーネントを壊さない安全で美しい標準スタイル） */
+/* テーブルセル余白（縦線を排し、繊細な水平区切り線のみで整える） */
 .markdown-rendered table th,
 .markdown-rendered table td,
 .markdown-source-view.mod-cm6 table th,
 .markdown-source-view.mod-cm6 table td {
-  border: 1px solid #C5D3E0 !important;
+  border: none !important;
+  border-bottom: 1px solid #CBD5E1 !important;
   padding: var(--swak-table-cell-padding) !important;
 }
 .markdown-rendered table th,
 .markdown-source-view.mod-cm6 table th {
-  background-color: #E6EFF7 !important;
-  color: #0B3D63 !important;
+  background-color: #F4F6F9 !important;
+  color: #111827 !important;
   font-weight: 700 !important;
+  border-top: 1.5px solid #0B3D63 !important;
+  border-bottom: 1px solid #0B3D63 !important;
 }
 
 /* 先頭列は短いラベルが収まる幅を確保し、長い文章は通常どおり折り返す */
 .markdown-rendered table tr > :is(th, td):first-child,
 .markdown-source-view.mod-cm6 table tr > :is(th, td):first-child {
-  min-width: calc(5em + 28px);
+  min-width: calc(5em + 28px) !important;
 }
 
-/* 外枠（上・下・左・右）の確実な表示保証 */
-.markdown-rendered table th:first-child,
-.markdown-rendered table td:first-child,
-.markdown-rendered table tr > *:first-child,
-.markdown-source-view.mod-cm6 table th:first-child,
-.markdown-source-view.mod-cm6 table td:first-child,
-.markdown-source-view.mod-cm6 table tr > *:first-child {
-  border-left: 2px solid #9FBAD3 !important;
-}
-.markdown-rendered table th:last-child,
-.markdown-rendered table td:last-child,
-.markdown-rendered table tr > *:last-child,
-.markdown-source-view.mod-cm6 table th:last-child,
-.markdown-source-view.mod-cm6 table td:last-child,
-.markdown-source-view.mod-cm6 table tr > *:last-child {
-  border-right: 2px solid #9FBAD3 !important;
-}
-.markdown-rendered table thead tr:first-child th,
-.markdown-rendered table thead tr:first-child td,
-.markdown-rendered table tr:first-child th,
-.markdown-rendered table tr:first-child td,
-.markdown-source-view.mod-cm6 table thead tr:first-child th,
-.markdown-source-view.mod-cm6 table tr:first-child th {
-  border-top: 2px solid #9FBAD3 !important;
-}
+/* 最終行の下線のみ濃紺で引き締める */
 .markdown-rendered table tbody tr:last-child td,
 .markdown-rendered table tbody tr:last-child th,
 .markdown-rendered table tr:last-child td,
 .markdown-source-view.mod-cm6 table tbody tr:last-child td,
 .markdown-source-view.mod-cm6 table tr:last-child td {
-  border-bottom: 2px solid #9FBAD3 !important;
+  border-bottom: 1.2px solid #0B3D63 !important;
+}
+
+/* テーブルのダークモード対応 */
+.theme-dark .markdown-rendered table th,
+.theme-dark .markdown-source-view.mod-cm6 table th {
+  background-color: rgba(148, 163, 184, 0.12) !important;
+  color: #F1F5F9 !important;
+  border-top-color: #64748B !important;
+  border-bottom-color: #64748B !important;
+}
+.theme-dark .markdown-rendered table td,
+.theme-dark .markdown-source-view.mod-cm6 table td {
+  border-bottom-color: #334155 !important;
+}
+.theme-dark .markdown-rendered table tbody tr:last-child td,
+.theme-dark .markdown-rendered table tbody tr:last-child th,
+.theme-dark .markdown-rendered table tr:last-child td,
+.theme-dark .markdown-source-view.mod-cm6 table tbody tr:last-child td,
+.theme-dark .markdown-source-view.mod-cm6 table tr:last-child td {
+  border-bottom-color: #64748B !important;
 }
 
 /* 4. コールアウト（四辺均一の枠線 ＋ カラーバリエーション） */
@@ -383,10 +404,19 @@ body {
 /* 【基本・青系（デフォルト）】：Note, Info, Abstract, Todo, Example 等 */
 .callout {
   --callout-color: #1D4ED8 !important;
+  --callout-content-indent: 0px;
   border-left: none !important;
   border: 1px solid #BFDBFE !important;
   border-radius: 6px !important;
   background-color: #EFF6FF !important;
+}
+
+/* Obsidianのコールアウト内リストは既定の3chインデントとoverflow-xでズレ・横スクロールが出るため調整する */
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout > .callout-content {
+  overflow-x: visible;
+}
+:is(.markdown-preview-view, .markdown-source-view.mod-cm6) .callout > .callout-content > :is(ul, ol) > li {
+  margin-inline-start: 1.5em;
 }
 
 /* コールアウトの用途を表すLucideアイコン */
@@ -730,6 +760,22 @@ body {
 .theme-dark .markdown-source-view.mod-cm6 .cm-strong .cm-em,
 .theme-dark .markdown-source-view.mod-cm6 .cm-em .cm-strong {
   color: #F87171 !important;
+}
+
+/* ダークモードでの最大強調（==***赤太字＋ハイライト***==）は不透明イエロー×濃赤で視認性を確保 */
+.theme-dark .markdown-rendered mark:has(strong em),
+.theme-dark .markdown-rendered mark:has(em strong),
+.theme-dark .markdown-rendered strong em mark,
+.theme-dark .markdown-rendered em strong mark,
+.theme-dark .markdown-source-view.mod-cm6 .cm-highlight.cm-strong.cm-em {
+  background-color: #FDE68A !important;
+  color: #B91C1C !important;
+  border-radius: 3px !important;
+  padding: 0 3px !important;
+}
+.theme-dark .markdown-rendered mark strong em,
+.theme-dark .markdown-rendered mark em strong {
+  color: #B91C1C !important;
 }
 
 /* エディットモード時のアスタリスク記号色 */

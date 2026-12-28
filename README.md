@@ -64,7 +64,7 @@ The first H1 stays compact even when preceded by text or properties. Later H1 he
 
 For a PDF with chapter page breaks, open the same Markdown in Obsidian with the Swak theme and use **Export to PDF**. The first body H1 does not force a page break; the second and subsequent body H1 headings start a new page, regardless of what appears before the first H1. The filename title does not count as a body H1. This extension does not provide a PDF export command. See the [Obsidian PDF guide](https://github.com/swak-inc/obsidian-theme-swak#chapter-spacing--pdf-export--章の余白とpdfエクスポート).
 
-See [1.1.6 release notes](CHANGELOG.md).
+See [1.2.0 release notes](CHANGELOG.md).
 
 **日本語**
 
@@ -72,7 +72,7 @@ See [1.1.6 release notes](CHANGELOG.md).
 
 章ごとに改ページしたPDFは、同じMarkdownをSwakテーマのObsidianで開き、「PDFにエクスポート」から出力します。**本文の最初のH1で強制改ページせず、2つ目以降のH1で改ページ**します。最初のH1より前の内容には依存しません。ファイル名タイトルは本文のH1として数えません。この拡張にはPDF出力コマンドはありません。[ObsidianのPDF出力ガイド](https://github.com/swak-inc/obsidian-theme-swak#chapter-spacing--pdf-export--章の余白とpdfエクスポート)を参照してください。
 
-[1.1.6の変更履歴](CHANGELOG.md)。
+[1.2.0の変更履歴](CHANGELOG.md)。
 
 ### Light / ライト
 
@@ -118,7 +118,7 @@ Outline width and collapsed branches persist while switching views in the same t
 
 **English**
 
-Navy H1 banners, pale blue H2 sections, and square H3 markers make the document structure visible. Compact lists, neutral quote borders, and aligned tables keep supporting details readable.
+Navy H1 banners, clean deep-navy underlined H2 sections, and symbol-free bold navy H3 headings make the document structure visible. Compact lists, neutral quote borders, horizontal-rule-only tables, and high-contrast dark-mode highlights keep supporting details readable.
 
 | Appearance | Markdown |
 | --- | --- |
@@ -133,7 +133,7 @@ Swak displays combined bold and italic as red bold. For red bold with highlighti
 
 **日本語**
 
-ネイビーのH1帯、淡青のH2、スクエア付きのH3で文書の構造を示します。コンパクトなリスト、グレー系の引用線、整った表組みで補足情報も読みやすく整理します。
+ネイビーのH1帯、背景なし・濃紺下線のH2、記号なしの濃紺太字H3で文書の構造を示します。コンパクトなリスト、グレー系の引用線、縦線なしの水平罫線テーブル、視認性を高めたダークモード強調で補足情報も読みやすく整理します。
 
 | 表示 | Markdown |
 | --- | --- |

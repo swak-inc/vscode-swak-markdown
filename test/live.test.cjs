@@ -57,6 +57,31 @@ test('表の揃えとパイプ文字、番号付きタスクを編集後も保�
   assert.ok(parser.parse(source).eq(parser.parse(tableSerialized)));
 });
 
+test('表セル内の<br>をライブ編集で改行として読み込み、編集後も<br>のまま往復できる', () => {
+  const source = '| 案件 | 内訳 |\n| :--- | :--- |\n| テスト校 | A: 10件<br>B: 2件<br />**C: 1件** |\n';
+  const model = parseDocument(source);
+  const rawInlines = [];
+  let hardBreaks = 0;
+  model.doc.descendants(node => {
+    if (node.type.name === 'raw_inline') rawInlines.push(node.attrs.raw);
+    if (node.type.name === 'hard_break') hardBreaks++;
+  });
+  assert.deepEqual(rawInlines, []);
+  assert.equal(hardBreaks, 2);
+  assert.equal(serializeDocument(model.doc, model.originals), source);
+
+  let state = EditorState.create({ doc: model.doc });
+  let targetPos;
+  state.doc.descendants((node, pos) => {
+    if (node.isText && node.text.includes('A: 10件')) targetPos = pos;
+  });
+  state = state.apply(state.tr.insertText('更新', targetPos));
+  const updated = serializeDocument(state.doc, model.originals);
+  assert.ok(updated.includes('更新A: 10件<br>B: 2件<br>**C: 1件**'));
+  assert.ok(!updated.includes('\\<br>'));
+  assert.ok(state.doc.eq(parser.parse(updated)));
+});
+
 test('コールアウトのタイトルを空段落にせず、リスト・ネスト・空本文を編集可能なまま保持する', () => {
   const source = '> [!NOTE] 本日のゴール\n> - 合意事項1\n> - 合意事項2\n\n> [!tip]+ 外側\n>\n> > [!note] 内側\n> > - 確認\n\n> [!note] 空\n\n> [!note] 通常\n> 本文\n';
   const model = parseDocument(source);

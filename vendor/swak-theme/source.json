@@ -1,15 +1,15 @@
 {
   "repository": "https://github.com/swak-inc/obsidian-theme-swak",
-  "revision": "841ac387e50e5423afcfd9a45cd386de35030a81",
+  "revision": "5c90474589bd3f4a4b17af57a6b92db82a7ec021",
   "files": {
-    "theme.css": "0540f7b7f4d3d5d787d0a36da48c693276f84b87ff403b9c3b2835e69fc146e2",
+    "theme.css": "9872d50b7cd9900c9189a36c175c6a7de150f359231f8c9b64ed2050301fa9bd",
     "LICENSE": "4495a425b9bc3cd75395646d1b6b4d37a47e4dba8c828ecaae4b46f02a42dce2",
     "ui-sample-en.md": "c74d52a592c442343017dfed24410990d0d16b160c3f597b9a8411bb91f17d14",
     "ui-sample-ja.md": "54648b1cd26c96ee71a10f589bb252a4b3bc3a6a2bf72c2575328e8f2effbddf",
     "ui-properties.md": "2ada395308c49f7f9b66dd9b24484e75b368b89b0c83273b0a82e9f2c0a9a92c",
     "ui-meeting.md": "a17d99efa1bc0cef41fa7a6ec955d88a192a5a4b28b1f1f77805ceb67ab38020",
-    "ui-reference.md": "ca548509caddf498693683d0b0cadd7da3217bfff24d3930116449c6a4a4bd45",
+    "ui-reference.md": "f827a22498cecbfb937bcb0e0b69467e354149627b76d9e34f8b989762412c8b",
     "ui-embed-sample.md": "532f4f4679f812a076e52474613e7ec0c79bcbfe372af895c926e1e40a089ad1",
-    "screenshot.png": "b8335fd92a03a7393029546e6cab2be8222a7478ee9e03e9ff78533d36fc69fa"
+    "screenshot.png": "f34b5ca0bcabb4081e1bc3fcb511f8974b78a13f101b2d71f534966ee25512d6"
   }
 }

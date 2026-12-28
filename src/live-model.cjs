@@ -77,6 +77,17 @@ md.core.ruler.before('inline', 'swak-live-structure', state => {
   });
   state.tokens = output;
 });
+md.core.ruler.after('inline', 'swak-live-br', state => {
+  state.tokens.forEach(token => {
+    if (token.type !== 'inline' || !token.children) return;
+    token.children = token.children.map(child => {
+      if (child.type === 'html_inline' && /^<br\s*\/?>$/i.test(child.content.trim())) {
+        return new state.Token('hardbreak', 'br', 0);
+      }
+      return child;
+    });
+  });
+});
 const alignment = token => ({ align: /text-align:(left|center|right)/.exec(token.attrGet('style') || '')?.[1] || null });
 const parser = new MarkdownParser(schema, md, {
   ...defaultMarkdownParser.tokens,
@@ -91,7 +102,7 @@ const parser = new MarkdownParser(schema, md, {
   swak_frontmatter: { node: 'frontmatter', getAttrs: token => ({ raw: token.content }) },
   swak_raw_inline: { node: 'raw_inline', getAttrs: token => ({ raw: token.content }) }
 });
-const serializer = new MarkdownSerializer({
+const serializerNodes = {
   ...defaultMarkdownSerializer.nodes,
   bullet_list(state, node) { state.renderList(node, '  ', () => '- '); },
   list_item(state, node) {
@@ -109,7 +120,7 @@ const serializer = new MarkdownSerializer({
     node.forEach(row => {
       const cells = [];
       row.forEach(cell => {
-        const text = serializer.serialize(schema.topNodeType.create(null, cell.content));
+        const text = cellSerializer.serialize(schema.topNodeType.create(null, cell.content));
         cells.push(text.replace(/\n+/g, '<br>').replace(/(?<!\\)\|/g, '\\|'));
       });
       rows.push('| ' + cells.join(' | ') + ' |');
@@ -123,11 +134,17 @@ const serializer = new MarkdownSerializer({
   raw_block(state, node) { state.write(node.attrs.raw); state.closeBlock(node); },
   frontmatter(state, node) { state.write(node.attrs.raw); state.closeBlock(node); },
   raw_inline(state, node) { state.write(node.attrs.raw); }
-}, {
+};
+const serializerMarks = {
   ...defaultMarkdownSerializer.marks,
   highlight: { open: '==', close: '==', mixable: false, expelEnclosingWhitespace: true },
   strike: { open: '~~', close: '~~', mixable: true, expelEnclosingWhitespace: true }
-});
+};
+const serializer = new MarkdownSerializer(serializerNodes, serializerMarks);
+const cellSerializer = new MarkdownSerializer({
+  ...serializerNodes,
+  hard_break(state) { state.write('<br>'); }
+}, serializerMarks);
 
 function parseDocument(source) {
   const text = source.replace(/\r\n/g, '\n');
